@@ -240,6 +240,18 @@ in
     "$GOPATH/bin"
   ];
   home.file = {
+    # Bend 2 highlights, nvim capture names mapped to Helix's
+    ".config/helix/runtime/queries/bend/highlights.scm".source = pkgs.runCommand "bend2-highlights.scm" { } ''
+      sed -e 's/@number/@constant.numeric/g' -e 's/@module/@namespace/g' \
+          -e 's/@variable\.member/@variable.other.member/g' \
+          -e 's/@keyword\.\(conditional\|import\|return\)/@keyword.control.\1/g' \
+          ${pkgs.fetchFromGitHub {
+            owner = "Soulthym";
+            repo = "tree-sitter-bend2";
+            rev = "997ec087147eb996731cc542ab4931b97049d2a1";
+            hash = "sha256-D0gseAFA2gb63T83tsGk+VT8r33l8rM/Ba8Tu6gzceI=";
+          }}/queries/highlights.scm > $out
+    '';
     ".config/helix/themes/catppuccin_mocha_md.toml".text = ''
       inherits = "catppuccin_mocha"
 
@@ -519,7 +531,6 @@ in
       indent = { tab-width = 4, unit = "    " }
       language-servers = ["zls"]
 
-      # Bend 2: no tree-sitter grammar yet, so LSP only
       [[language]]
       name = "bend"
       scope = "source.bend"
@@ -529,6 +540,7 @@ in
       indent = { tab-width = 2, unit = "  " }
       auto-format = true
       language-servers = ["bend2-lsp"]
+      grammar = "bend2"
 
       [[language]]
       name = "python"
@@ -747,6 +759,10 @@ in
       '"' = '"'
 
       # Language server configurations
+
+      [[grammar]]
+      name = "bend2"
+      source = { git = "https://github.com/Soulthym/tree-sitter-bend2", rev = "997ec087147eb996731cc542ab4931b97049d2a1" }
 
       [[grammar]]
       name = "roc"
