@@ -209,7 +209,6 @@ in {
     alsa.support32Bit = true;
     wireplumber.enable = true;
     pulse.enable = true;
-    jack.enable = true;
   }; 
 
   # Better scheduling for CPU cycles - thanks System76!!!
@@ -586,6 +585,7 @@ in {
       ssm-session-manager-plugin
       pavucontrol
       pipewire
+      pipewire.jack # pw-jack wrapper for JACK apps
       lshw
       hyprcursor
       zig_0_17
