@@ -505,7 +505,6 @@ in {
       libz
       libxext
       appimage-run
-      rdesktop
       git
       libsecret
       git-credential-manager
