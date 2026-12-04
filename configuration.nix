@@ -545,7 +545,7 @@ in {
       wl-clipboard
       wlroots
       dunst
-      nvtopPackages.nvidia
+      nvtop
       # cudatoolkit
       glibc
       gtk3
