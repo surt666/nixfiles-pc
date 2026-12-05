@@ -458,6 +458,7 @@ in {
       obs-studio
       kdePackages.kdenlive
       antigravity-cli
+      poppler-utils
       bun
       coreutils
       busybox

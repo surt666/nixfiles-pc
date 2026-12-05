@@ -195,7 +195,7 @@ in
   #Session variables
   home.sessionVariables = {
     BROWSER = "google-chrome";
-    GOROOT = lib.mkForce "${myGo}/share/go";
+    # GOROOT = lib.mkForce "${myGo}/share/go";
     GOPATH = lib.mkForce "$HOME/go";
     PATH = lib.mkForce "$PATH:${myGo}/bin:$HOME/go/bin";
     # GOPATH = lib.mkForce "$HOME/go";
