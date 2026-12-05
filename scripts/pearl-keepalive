@@ -1,8 +1,9 @@
 #!/bin/sh
-# Keeps the Cabasse Pearl awake: a 20 Hz tone held at TARGET_DB at the DAC whatever the sink volume.
+# Keeps the Cabasse Pearl awake: a FREQ Hz tone held at TARGET_DB at the DAC whatever the sink volume.
 # Toggle: pkill -x pearl-keepalive || ~/.nixfiles/scripts/pearl-keepalive
 export LC_ALL=C # pw-play parses --volume with the locale's decimal sign
 TARGET_DB=${TARGET_DB:--40}
+FREQ=${FREQ:-20000} # 20 Hz was audible at this level
 AMP=0.56 # tone file peak (-5 dBFS); also the ceiling, reached at sink volume 26%
 tone=${XDG_RUNTIME_DIR:-/tmp}/pearl-keepalive.wav
 
@@ -17,7 +18,7 @@ if [ "${1:-}" = test ]; then
   exit
 fi
 
-ffmpeg -loglevel error -y -f lavfi -i "aevalsrc=$AMP*sin(2*PI*20*t):d=2:s=48000" "$tone" || exit 1
+ffmpeg -loglevel error -y -f lavfi -i "aevalsrc=$AMP*sin(2*PI*$FREQ*t):d=2:s=48000" "$tone" || exit 1
 # shortcut: volume is re-read every 2 s, so a jump up plays up to 2 s too loud; subscribe to pactl events if that is felt
 while :; do
   v=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print $2}')
