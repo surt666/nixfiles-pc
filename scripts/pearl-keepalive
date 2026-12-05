@@ -6,14 +6,14 @@ TARGET_DB=${TARGET_DB:--40}
 AMP=0.56 # tone file peak (-5 dBFS); also the ceiling, reached at sink volume 26%
 tone=${XDG_RUNTIME_DIR:-/tmp}/pearl-keepalive.wav
 
-# stream gain 0..1 for sink volume $1 (wpctl's cubic scale)
+# stream gain 0..1 for sink volume $1 (wpctl's cubic scale); 0 when the volume is unreadable
 gain() {
   awk -v v="$1" -v t="$TARGET_DB" -v a="$AMP" \
-    'BEGIN { g = 10^(t/20) / (a * v^3 + 1e-9); printf "%.4f", (g > 1 ? 1 : g) }'
+    'BEGIN { if (v !~ /^[0-9.]+$/) { print 0; exit }; g = 10^(t/20) / (a * v^3 + 1e-9); printf "%.4f", (g > 1 ? 1 : g) }'
 }
 
 if [ "${1:-}" = test ]; then
-  [ "$(gain 1.00)" = 0.0179 ] && [ "$(gain 0.10)" = 1.0000 ] && echo ok
+  [ "$(gain 1.00)" = 0.0179 ] && [ "$(gain 0.10)" = 1.0000 ] && [ "$(gain "")" = 0 ] && echo ok
   exit
 fi
 
