@@ -118,6 +118,7 @@
     hl.bind(mainMod .. " + SHIFT + V", hl.dsp.window.float({ action = "toggle" }))
     hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("wofi --show drun"))
     hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("obsidian"))
+    hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("zoom"))
     hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
     hl.bind(mainMod .. " + SHIFT + H", hl.dsp.exec_cmd("systemctl suspend"))
     hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle
