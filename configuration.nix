@@ -503,7 +503,7 @@ in {
       terraform
       ssm-session-manager-plugin
       jq
-      libz
+      zlib
       libxext
       appimage-run
       git
