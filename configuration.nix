@@ -564,6 +564,9 @@ in {
       black
       ruff
       rustup
+      elan # lean/lake; picks the toolchain each project's lean-toolchain pins
+      inputs.aeneas.packages.${pkgs.stdenv.hostPlatform.system}.aeneas
+      inputs.aeneas.packages.${pkgs.stdenv.hostPlatform.system}.charon
       # cargo
       # # ARM64 standard library for cross-compilation
       # pkgsCross.aarch64-multiplatform.stdenv.cc
