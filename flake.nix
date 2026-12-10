@@ -18,6 +18,8 @@
     tryx.inputs.nixpkgs.follows = "nixpkgs";
     bend.url = "github:bendlang/bend";
     bend.inputs.nixpkgs.follows = "nixpkgs";
+    # Rust -> Lean verification; also provides the matching charon
+    aeneas.url = "github:AeneasVerif/aeneas";
   };
 
   outputs = { self, nixpkgs, home-manager, nix-alien, ... } @ inputs:
