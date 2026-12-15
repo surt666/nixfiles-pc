@@ -452,7 +452,7 @@ in {
       (inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop.override { nodePackages.asar = pkgs.asar; })
       inputs.bend.packages.${pkgs.stdenv.hostPlatform.system}.default
       (pkgs.callPackage ./pkgs/bend2-lsp.nix { })
-      # roc  # Temporarily disabled: failing tests
+      roc  # Temporarily disabled: failing tests
       claude-code
       pnpm
       rnote
@@ -466,6 +466,7 @@ in {
       # biglybt  # Temporarily disabled: swt dependency is broken
       gnugrep
       gawk
+      ripgrep
       nix-ld
       sqlcmd
       tree
