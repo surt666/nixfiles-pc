@@ -198,6 +198,7 @@ in {
   services.gnome.gnome-keyring.enable = true;
   services.printing.enable = true;
   services.flatpak.enable = true;
+  services.envfs.enable = true; # provides /bin/bash etc. for #! scripts
   services.avahi.enable = true;
   services.avahi.nssmdns4 = true;
   services.avahi.openFirewall = true;
