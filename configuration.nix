@@ -445,6 +445,7 @@ in {
       obs-studio
       kdePackages.kdenlive
       antigravity-cli
+      antigravity
       poppler-utils
       bun
       coreutils
