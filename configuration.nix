@@ -10,20 +10,6 @@
 let  # Define cross-compilation targets
   aarch64-linux-musl = pkgs.pkgsCross.aarch64-multiplatform-musl;
   aarch64-linux = pkgs.pkgsCross.aarch64-multiplatform;
-  # stablyai/orca agent IDE; nixpkgs `orca` is the GNOME screen reader.
-  orca-ide-appimage = pkgs.appimageTools.wrapType2 rec {
-    pname = "orca-ide";
-    version = "1.4.244";
-    src = pkgs.fetchurl {
-      url = "https://github.com/stablyai/orca/releases/download/v${version}/orca-linux.AppImage";
-      hash = "sha256-pSWXv0a9aKBXEVwxm2cCbWZmLlYq21XSUqilEaXxIhQ=";
-    };
-  };
-  # Orca reads its controlling tty, so `orca-ide &` gets SIGTTIN-stopped.
-  # GPU compositing flickers on NVIDIA Wayland, like Chrome did before hw accel was turned off.
-  orca-ide = pkgs.writeShellScriptBin "orca-ide" ''
-    exec ${orca-ide-appimage}/bin/orca-ide --disable-gpu-compositing "$@" </dev/null
-  '';
   
 in {
   imports =
@@ -494,7 +480,7 @@ in {
       beam28Packages.elixir-ls
       lxappearance
       php
-      orca-ide
+      herdr
       aws-sam-cli
       (clojure.override { jdk = jdk25; })
       clojure-lsp
