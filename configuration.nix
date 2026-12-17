@@ -481,6 +481,7 @@ in {
       lxappearance
       php
       herdr
+      herdr-desktop
       aws-sam-cli
       (clojure.override { jdk = jdk25; })
       clojure-lsp
