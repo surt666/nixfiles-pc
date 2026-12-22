@@ -637,7 +637,7 @@ in {
       # nodePackages.webpack  # Removed: should be imported in JS projects, not as system package
       bash-language-server
       awscli2
-      aws-cdk-cli
+      (pkgs.callPackage ./pkgs/aws-cdk-cli.nix { })
       man
       zip
       # Add all the libraries Playwright needs
