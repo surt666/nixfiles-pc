@@ -219,11 +219,6 @@ in {
   # Disable GNOMEs power management
   services.power-profiles-daemon.enable = false;
 
-  # This will only run AFTER the system has fully resumed
-  powerManagement.resumeCommands = ''
-    ${pkgs.systemd}/bin/systemctl restart display-manager.service
-  '';
-
   # Enable thermald (only necessary if on Intel CPUs)
   services.thermald.enable = true;
 
