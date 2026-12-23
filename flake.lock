@@ -523,11 +523,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795821224,
-        "narHash": "sha256-saIHNy9pjPS3grBODabUKtmhZejy2b9svfAFBc4DYNQ=",
+        "lastModified": 1797969555,
+        "narHash": "sha256-hb1c2Vqz1Xqhl45BP5m8LVh1etTZ6d5QQkyLBne2G9o=",
         "owner": "DXVSI",
         "repo": "Tryx-Linux-GUI",
-        "rev": "f3413288b19ab3d1232501849fb476f7126485e0",
+        "rev": "ef79a34dda380e9180519a7209bc418f3186e531",
         "type": "github"
       },
       "original": {
