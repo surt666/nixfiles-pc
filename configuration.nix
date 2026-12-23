@@ -101,9 +101,10 @@ in {
 
   i18n.defaultLocale = "da_DK.UTF-8";
 
-  # swapDevices = [
-  #   { device = "/swapfile"; }
-  # ];
+  # Holds the hibernation image; systemd passes its location to the initrd via an EFI variable.
+  swapDevices = [
+    { device = "/swapfile"; }
+  ];
 
   services.acpid.enable = true;
   hardware.acpilight.enable = true;
