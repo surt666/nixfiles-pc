@@ -721,7 +721,13 @@ in {
       powerManagement.finegrained = false;
       open = true;
       nvidiaSettings = true;
-      package = config.boot.kernelPackages.nvidiaPackages.stable;
+      # Hibernate never powers off without this; drop once merged:
+      # https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1412
+      package = let stable = config.boot.kernelPackages.nvidiaPackages.stable; in stable // {
+        open = stable.open.overrideAttrs (old: {
+          patches = old.patches ++ [ ./pkgs/nvidia-hibernate-poweroff.patch ];
+        });
+      };
     };
   };
 
